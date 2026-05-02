@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💌 A Special Message For You</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --rose: #ff4d6d;
+    --gold: #ffd166;
+    --lavender: #c77dff;
+    --sky: #48cae4;
+    --cream: #fff8f0;
+    --dark: #1a0a2e;
+  }
+
+  body {
+    font-family: 'Quicksand', sans-serif;
+    background: var(--dark);
+    overflow: hidden;
+    height: 100dvh;
+    width: 100vw;
+    cursor: default;
+  }
+
+  /* ===== PAGES ===== */
+  .page {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.8s ease, transform 0.8s ease;
+    overflow: hidden;
+  }
+  .page.hidden { opacity: 0; pointer-events: none; transform: scale(0.95); }
+  .page.active { opacity: 1; pointer-events: all; transform: scale(1); }
+
+  /* ===== STARS BACKGROUND ===== */
+  .stars-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .star-dot {
+    position: absolute;
+    border-radius: 50%;
+    background: white;
+    animation: twinkle var(--dur, 3s) infinite alternate;
+  }
+  @keyframes twinkle {
+    from { opacity: 0.1; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1.2); }
+  }
+
+  /* ===== PAGE 1: HEART LANDING ===== */
+  #page1 {
+    background: radial-gradient(ellipse at center, #2d0a4e 0%, #0d0020 100%);
+  }
+  .tap-hint {
+    color: rgba(255,255,255,0.5);
+    font-size: 1rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+    animation: pulse-text 2s infinite;
+    z-index: 2;
+  }
+  @keyframes pulse-text {
+    0%,100% { opacity: 0.4; }
+    50% { opacity: 1; }
+  }
+  .heart-btn {
+    position: relative;
+    z-index: 2;
+    cursor: pointer;
+    animation: heartbeat 1.4s ease-in-out infinite;
+    filter: drop-shadow(0 0 40px #ff4d6d) drop-shadow(0 0 80px #ff4d6d88);
+    transition: transform 0.1s;
+    user-select: none;
+  }
+  .heart-btn:active { transform: scale(0.9); }
+  .heart-btn svg { width: min(65vw, 340px); height: auto; }
+  @keyframes heartbeat {
+    0%,100% { transform: scale(1); }
+    14% { transform: scale(1.12); }
+    28% { transform: scale(1); }
+    42% { transform: scale(1.08); }
+    70% { transform: scale(1); }
+  }
+  .heart-label {
+    margin-top: 28px;
+    color: var(--rose);
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1.4rem, 5vw, 2rem);
+    z-index: 2;
+    animation: float-label 3s ease-in-out infinite;
+  }
+  @keyframes float-label {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  /* ===== RIPPLE ON CLICK ===== */
+  .ripple {
+    position: fixed;
+    border-radius: 50%;
+    border: 3px solid var(--rose);
+    width: 10px; height: 10px;
+    animation: ripple-out 0.8s ease-out forwards;
+    pointer-events: none;
+    z-index: 999;
+  }
+  @keyframes ripple-out {
+    to { transform: scale(60); opacity: 0; }
+  }
+
+  /* ===== PAGE 2: THANK YOU ===== */
+  #page2 {
+    background: linear-gradient(135deg, #0d0020 0%, #1a0533 40%, #0a1a40 100%);
+    padding: 30px 20px;
+    overflow-y: auto;
+    display: block;
+  }
+  .ty-inner {
+    max-width: 600px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 0 80px;
+  }
+  .ty-badge {
+    background: linear-gradient(135deg, var(--rose), var(--lavender));
+    color: white;
+    padding: 8px 24px;
+    border-radius: 30px;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .ty-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(3rem, 12vw, 5.5rem);
+    background: linear-gradient(135deg, #ffd166, #ff4d6d, #c77dff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.1;
+    text-align: center;
+    margin-bottom: 30px;
+  }
+  .ty-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 24px;
+    padding: 34px 28px;
+    margin-bottom: 24px;
+    backdrop-filter: blur(10px);
+    text-align: center;
+  }
+  .ty-card p {
+    color: rgba(255,255,255,0.88);
+    font-size: clamp(1rem, 3vw, 1.2rem);
+    line-height: 1.9;
+    margin-bottom: 14px;
+  }
+  .ty-card p:last-child { margin-bottom: 0; }
+  .ty-card .highlight {
+    color: var(--gold);
+    font-weight: 700;
+  }
+  .float-emojis {
+    display: flex;
+    gap: 16px;
+    font-size: 2rem;
+    margin: 20px 0;
+  }
+  .float-emojis span {
+    animation: float-emoji var(--d,3s) ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+  }
+  @keyframes float-emoji {
+    0%,100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-18px) rotate(10deg); }
+  }
+  .next-btn {
+    margin-top: 20px;
+    background: linear-gradient(135deg, var(--rose), var(--lavender));
+    color: white;
+    border: none;
+    padding: 16px 44px;
+    border-radius: 50px;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    letter-spacing: 1px;
+    box-shadow: 0 8px 30px rgba(255,77,109,0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .next-btn:hover { transform: translateY(-3px); box-shadow: 0 14px 40px rgba(255,77,109,0.5); }
+  .next-btn:active { transform: scale(0.96); }
+
+  /* FLOATING SYMBOLS */
+  .floating-symbol {
+    position: absolute;
+    font-size: var(--fs, 1.5rem);
+    opacity: 0.2;
+    animation: float-symbol var(--dur2,8s) linear infinite;
+    animation-delay: var(--dl2,0s);
+    pointer-events: none;
+    z-index: 0;
+  }
+  @keyframes float-symbol {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.3; }
+    90% { opacity: 0.15; }
+    100% { transform: translateY(-120px) rotate(360deg); opacity: 0; }
+  }
+
+  /* ===== PAGE 3: CAKE ===== */
+  #page3 {
+    background: radial-gradient(ellipse at top, #1a0040 0%, #0a0a1a 100%);
+  }
+  .cake-section { text-align: center; z-index: 2; padding: 20px; }
+  .cake-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(2rem, 8vw, 3.5rem);
+    color: var(--gold);
+    margin-bottom: 10px;
+    text-shadow: 0 0 20px rgba(255,209,102,0.5);
+  }
+  .cake-subtitle { color: rgba(255,255,255,0.6); font-size: 0.95rem; margin-bottom: 30px; letter-spacing: 1px; }
+
+  /* Cake SVG Styles */
+  .cake-wrap { position: relative; display: inline-block; margin-bottom: 30px; }
+  .candle-flame {
+    animation: flame 0.4s ease-in-out infinite alternate;
+    transform-origin: bottom center;
+  }
+  @keyframes flame {
+    from { transform: scaleX(1) scaleY(1) rotate(-3deg); opacity: 0.95; }
+    to { transform: scaleX(0.85) scaleY(1.15) rotate(3deg); opacity: 1; }
+  }
+  .candle-flame-2 { animation-delay: 0.1s; }
+  .candle-flame-3 { animation-delay: 0.2s; }
+  .cake-plate { animation: cake-wobble 4s ease-in-out infinite; }
+  @keyframes cake-wobble {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+  .sprinkle { animation: sprinkle-spin 2s linear infinite; transform-origin: center; }
+  @keyframes sprinkle-spin {
+    0%,100%{opacity:1} 50%{opacity:0.5}
+  }
+
+  /* ===== PAGE 4: GIFT ===== */
+  #page4 {
+    background: radial-gradient(ellipse at center, #1a0530 0%, #080015 100%);
+  }
+  .gift-section { text-align: center; z-index: 2; padding: 20px; }
+  .gift-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(2rem, 7vw, 3.2rem);
+    color: var(--lavender);
+    margin-bottom: 6px;
+    text-shadow: 0 0 30px rgba(199,125,255,0.6);
+  }
+  .gift-subtitle { color: rgba(255,255,255,0.5); font-size: 0.9rem; margin-bottom: 30px; letter-spacing: 2px; text-transform: uppercase; }
+
+  .gift-wrap { position: relative; width: 220px; height: 220px; margin: 0 auto 30px; cursor: pointer; }
+  .gift-box-group { transition: transform 0.3s; }
+  .gift-wrap:hover .gift-box-group { transform: scale(1.05); }
+
+  .gift-lid { transition: transform 0.8s cubic-bezier(0.34,1.56,0.64,1); transform-origin: center bottom; }
+  .gift-wrap.opened .gift-lid { transform: translateY(-120px) rotate(-15deg); }
+
+  .gift-contents {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 3.5rem;
+    opacity: 0;
+    transition: opacity 0.5s 0.6s, transform 0.5s 0.6s;
+    transform: translate(-50%, -20%) scale(0.5);
+    pointer-events: none;
+  }
+  .gift-wrap.opened .gift-contents {
+    opacity: 1;
+    transform: translate(-50%, -70%) scale(1);
+  }
+
+  .open-btn {
+    background: linear-gradient(135deg, #ffd166, #ff9f1c);
+    color: #1a0020;
+    border: none;
+    padding: 15px 40px;
+    border-radius: 50px;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 30px rgba(255,209,102,0.5);
+    transition: transform 0.2s, box-shadow 0.2s;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+  }
+  .open-btn:hover { transform: translateY(-3px) scale(1.04); box-shadow: 0 14px 40px rgba(255,209,102,0.6); }
+  .open-btn:active { transform: scale(0.95); }
+
+  .gift-message {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1.2rem, 4vw, 1.7rem);
+    color: var(--gold);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s 1.2s, transform 0.6s 1.2s;
+    max-width: 400px;
+    margin: 0 auto;
+    line-height: 1.5;
+  }
+  .gift-message.show { opacity: 1; transform: translateY(0); }
+
+  /* STAR BURST */
+  .star-burst {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 100;
+    overflow: hidden;
+  }
+  .burst-star {
+    position: absolute;
+    font-size: var(--fs3, 1.5rem);
+    animation: burst-anim 1.2s ease-out forwards;
+    animation-delay: var(--dl3, 0s);
+    opacity: 0;
+  }
+  @keyframes burst-anim {
+    0% { transform: translate(0,0) scale(0) rotate(0); opacity: 1; }
+    60% { opacity: 1; }
+    100% { transform: translate(var(--tx,50px), var(--ty,-80px)) scale(1) rotate(var(--rot,45deg)); opacity: 0; }
+  }
+
+  /* ===== PAGE DOTS NAV ===== */
+  .nav-dots {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 999;
+  }
+  .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.25);
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .dot.active { background: var(--rose); width: 24px; border-radius: 4px; }
+
+  /* ===== CONFETTI ===== */
+  .confetti-piece {
+    position: fixed;
+    width: 10px; height: 10px;
+    border-radius: 2px;
+    animation: confetti-fall var(--dur4,3s) linear forwards;
+    animation-delay: var(--dl4, 0s);
+    opacity: 0;
+    z-index: 50;
+    pointer-events: none;
+  }
+  @keyframes confetti-fall {
+    0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0.3; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Stars Background -->
+<div class="stars-bg" id="starsBg"></div>
+
+<!-- ======= PAGE 1: HEART LANDING ======= -->
+<div class="page active" id="page1">
+  <p class="tap-hint">✨ A message awaits you ✨</p>
+  <div class="heart-btn" id="heartBtn" onclick="goToPage(2)">
+    <svg viewBox="0 0 340 300" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="hg" cx="50%" cy="40%" r="60%">
+          <stop offset="0%" stop-color="#ff8fa3"/>
+          <stop offset="60%" stop-color="#ff4d6d"/>
+          <stop offset="100%" stop-color="#c9184a"/>
+        </radialGradient>
+        <filter id="glow">
+          <feGaussianBlur stdDeviation="6" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <path filter="url(#glow)" fill="url(#hg)" d="M170 270 C170 270 20 175 20 95 C20 50 55 20 100 20 C130 20 155 38 170 55 C185 38 210 20 240 20 C285 20 320 50 320 95 C320 175 170 270 170 270Z"/>
+      <!-- shine -->
+      <ellipse cx="120" cy="75" rx="28" ry="18" fill="rgba(255,255,255,0.18)" transform="rotate(-30,120,75)"/>
+      <text x="170" y="165" text-anchor="middle" font-size="56" font-family="Quicksand" fill="white" font-weight="700">CLICK</text>
+      <text x="170" y="205" text-anchor="middle" font-size="22" font-family="Dancing Script, cursive" fill="rgba(255,255,255,0.8)">to open your message</text>
+    </svg>
+  </div>
+  <p class="heart-label">💌 Something special is inside...</p>
+</div>
+
+<!-- ======= PAGE 2: THANK YOU ======= -->
+<div class="page hidden" id="page2">
+  <!-- floating bg symbols -->
+  <span class="floating-symbol" style="left:5%;--fs:1.8rem;--dur2:7s;--dl2:0s">💖</span>
+  <span class="floating-symbol" style="left:20%;--fs:1.2rem;--dur2:9s;--dl2:1s">✨</span>
+  <span class="floating-symbol" style="left:40%;--fs:2rem;--dur2:6s;--dl2:2s">🌸</span>
+  <span class="floating-symbol" style="left:60%;--fs:1.5rem;--dur2:8s;--dl2:0.5s">⭐</span>
+  <span class="floating-symbol" style="left:75%;--fs:1.3rem;--dur2:10s;--dl2:1.5s">💫</span>
+  <span class="floating-symbol" style="left:88%;--fs:1.8rem;--dur2:7.5s;--dl2:3s">🦋</span>
+  <span class="floating-symbol" style="left:30%;--fs:1rem;--dur2:11s;--dl2:4s">🌟</span>
+
+  <div class="ty-inner">
+    <div class="ty-badge">💌 From the bottom of my heart</div>
+    <h1 class="ty-title">Thank You<br>So Much! 🙏</h1>
+
+    <div class="float-emojis">
+      <span style="--d:3s;--delay:0s">🥰</span>
+      <span style="--d:3.5s;--delay:0.3s">💖</span>
+      <span style="--d:2.8s;--delay:0.6s">🌟</span>
+      <span style="--d:3.2s;--delay:0.9s">🎂</span>
+      <span style="--d:3.8s;--delay:0.2s">🥳</span>
+    </div>
+
+    <div class="ty-card">
+      <p>Your birthday wish <span class="highlight">touched my heart</span> in the most beautiful way. Thank you for taking a moment to make my day so special — it means more than words can say. 💝</p>
+    </div>
+
+    <div class="ty-card">
+      <p>People like you make life <span class="highlight">brighter and more beautiful</span>. Your warm words wrapped around me like a cozy hug, and I'll carry that feeling with me all year long. 🌸</p>
+    </div>
+
+    <div class="ty-card">
+      <p>I'm <span class="highlight">beyond grateful</span> to have you in my life. Your kindness is a reminder of how lucky I am. Here's to celebrating life, love, and wonderful friendships! 🥂✨</p>
+    </div>
+
+    <button class="next-btn" onclick="goToPage(3)">🎂 See My Birthday Cake →</button>
+  </div>
+</div>
+
+<!-- ======= PAGE 3: CAKE ======= -->
+<div class="page hidden" id="page3">
+  <div class="cake-section">
+    <h2 class="cake-title">🎂 Make a Wish!</h2>
+    <p class="cake-subtitle">Blow out the candles with your heart</p>
+
+    <div class="cake-wrap">
+      <svg class="cake-plate" viewBox="0 0 320 300" width="280" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="plate-g" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#c8b6ff"/>
+            <stop offset="100%" stop-color="#9b72cf"/>
+          </linearGradient>
+          <linearGradient id="cake1" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ff8fab"/>
+            <stop offset="100%" stop-color="#ff4d6d"/>
+          </linearGradient>
+          <linearGradient id="cake2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ffd6e0"/>
+            <stop offset="100%" stop-color="#ffb3c6"/>
+          </linearGradient>
+          <linearGradient id="frosting" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fff"/>
+            <stop offset="100%" stop-color="#ffe8ef"/>
+          </linearGradient>
+        </defs>
+        <!-- Plate -->
+        <ellipse cx="160" cy="270" rx="130" ry="18" fill="#c4a2e0" opacity="0.5"/>
+        <!-- Bottom tier -->
+        <rect x="50" y="210" width="220" height="65" rx="8" fill="url(#cake1)"/>
+        <rect x="50" y="207" width="220" height="14" rx="4" fill="url(#frosting)"/>
+        <!-- frosting drips bottom -->
+        <ellipse cx="80" cy="214" rx="12" ry="8" fill="white" opacity="0.9"/>
+        <ellipse cx="120" cy="216" rx="10" ry="7" fill="white" opacity="0.9"/>
+        <ellipse cx="160" cy="213" rx="13" ry="8" fill="white" opacity="0.9"/>
+        <ellipse cx="200" cy="215" rx="11" ry="7" fill="white" opacity="0.9"/>
+        <ellipse cx="240" cy="214" rx="12" ry="8" fill="white" opacity="0.9"/>
+        <!-- Middle tier -->
+        <rect x="80" y="148" width="160" height="65" rx="6" fill="url(#cake2)"/>
+        <rect x="80" y="145" width="160" height="12" rx="4" fill="url(#frosting)"/>
+        <!-- frosting drips mid -->
+        <ellipse cx="105" cy="151" rx="10" ry="7" fill="white" opacity="0.9"/>
+        <ellipse cx="138" cy="153" rx="9" ry="6" fill="white" opacity="0.9"/>
+        <ellipse cx="170" cy="150" rx="11" ry="7" fill="white" opacity="0.9"/>
+        <ellipse cx="205" cy="152" rx="10" ry="6" fill="white" opacity="0.9"/>
+        <!-- Top tier -->
+        <rect x="108" y="95" width="104" height="56" rx="6" fill="url(#cake1)"/>
+        <rect x="108" y="92" width="104" height="11" rx="4" fill="url(#frosting)"/>
+
+        <!-- Sprinkles bottom -->
+        <rect class="sprinkle" x="70" y="225" width="14" height="5" rx="3" fill="#ffd166" transform="rotate(30,77,227)"/>
+        <rect class="sprinkle" x="120" y="232" width="14" height="5" rx="3" fill="#48cae4" transform="rotate(-20,127,234)"/>
+        <rect class="sprinkle" x="180" y="228" width="12" height="4" rx="2" fill="#c77dff" transform="rotate(15,186,230)"/>
+        <rect class="sprinkle" x="230" y="234" width="14" height="5" rx="3" fill="#ff4d6d" transform="rotate(-35,237,236)"/>
+        <rect class="sprinkle" x="90" y="240" width="10" height="4" rx="2" fill="#ff9f1c" transform="rotate(45,95,242)"/>
+
+        <!-- Sprinkles mid -->
+        <rect class="sprinkle" x="95" y="165" width="12" height="4" rx="2" fill="#ffd166" transform="rotate(20,101,167)"/>
+        <rect class="sprinkle" x="140" y="170" width="11" height="4" rx="2" fill="#ff4d6d" transform="rotate(-15,145,172)"/>
+        <rect class="sprinkle" x="185" y="163" width="12" height="4" rx="2" fill="#48cae4" transform="rotate(40,191,165)"/>
+        <rect class="sprinkle" x="215" y="170" width="10" height="4" rx="2" fill="#c77dff" transform="rotate(-30,220,172)"/>
+
+        <!-- Hearts on cake -->
+        <text x="155" y="185" font-size="14" text-anchor="middle">❤️</text>
+        <text x="100" y="250" font-size="12" text-anchor="middle">✨</text>
+        <text x="218" y="248" font-size="12" text-anchor="middle">⭐</text>
+
+        <!-- Candle 1 (left) -->
+        <rect x="118" y="65" width="14" height="32" rx="3" fill="#ff9f1c"/>
+        <rect x="120" y="63" width="10" height="5" rx="2" fill="#ffcf00"/>
+        <!-- Flame 1 -->
+        <g class="candle-flame" transform="translate(125,62)">
+          <ellipse cx="0" cy="-10" rx="6" ry="11" fill="#ffd166" opacity="0.9"/>
+          <ellipse cx="0" cy="-12" rx="3.5" ry="7" fill="#fff5b0"/>
+          <ellipse cx="0" cy="-8" rx="2" ry="4" fill="white" opacity="0.7"/>
+        </g>
+
+        <!-- Candle 2 (center) -->
+        <rect x="153" y="60" width="14" height="35" rx="3" fill="#c77dff"/>
+        <rect x="155" y="58" width="10" height="5" rx="2" fill="#e5aaff"/>
+        <!-- Flame 2 -->
+        <g class="candle-flame candle-flame-2" transform="translate(160,57)">
+          <ellipse cx="0" cy="-10" rx="6" ry="11" fill="#ffd166" opacity="0.9"/>
+          <ellipse cx="0" cy="-12" rx="3.5" ry="7" fill="#fff5b0"/>
+          <ellipse cx="0" cy="-8" rx="2" ry="4" fill="white" opacity="0.7"/>
+        </g>
+
+        <!-- Candle 3 (right) -->
+        <rect x="188" y="65" width="14" height="32" rx="3" fill="#ff4d6d"/>
+        <rect x="190" y="63" width="10" height="5" rx="2" fill="#ff8fab"/>
+        <!-- Flame 3 -->
+        <g class="candle-flame candle-flame-3" transform="translate(195,62)">
+          <ellipse cx="0" cy="-10" rx="6" ry="11" fill="#ffd166" opacity="0.9"/>
+          <ellipse cx="0" cy="-12" rx="3.5" ry="7" fill="#fff5b0"/>
+          <ellipse cx="0" cy="-8" rx="2" ry="4" fill="white" opacity="0.7"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="float-emojis" style="justify-content:center;">
+      <span style="--d:3s;--delay:0s">🎉</span>
+      <span style="--d:3.5s;--delay:0.4s">🎊</span>
+      <span style="--d:2.8s;--delay:0.8s">🥳</span>
+      <span style="--d:3.2s;--delay:0.2s">🎈</span>
+    </div>
+
+    <button class="next-btn" style="background:linear-gradient(135deg,#ffd166,#ff9f1c);color:#1a0020;box-shadow:0 8px 30px rgba(255,209,102,0.4);" onclick="goToPage(4)">🎁 Open Your Surprise Gift →</button>
+  </div>
+</div>
+
+<!-- ======= PAGE 4: GIFT ======= -->
+<div class="page hidden" id="page4">
+  <div class="gift-section">
+    <h2 class="gift-title">🎁 A Surprise Just For You!</h2>
+    <p class="gift-subtitle">✨ tap to unwrap the magic ✨</p>
+
+    <div class="gift-wrap" id="giftWrap" onclick="openGift()">
+      <svg viewBox="0 0 220 220" width="220" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="box-g" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#c77dff"/>
+            <stop offset="100%" stop-color="#7b2ff7"/>
+          </linearGradient>
+          <linearGradient id="box-side" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#5a00b5"/>
+            <stop offset="100%" stop-color="#8f00ff"/>
+          </linearGradient>
+          <linearGradient id="lid-g" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#e599f7"/>
+            <stop offset="100%" stop-color="#c77dff"/>
+          </linearGradient>
+          <linearGradient id="ribbon-g" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#ffd166"/>
+            <stop offset="100%" stop-color="#ff9f1c"/>
+          </linearGradient>
+        </defs>
+
+        <!-- BOX BODY -->
+        <g class="gift-box-group">
+          <!-- Shadow -->
+          <ellipse cx="110" cy="205" rx="75" ry="12" fill="rgba(0,0,0,0.4)"/>
+          <!-- Box front face -->
+          <rect x="35" y="115" width="150" height="90" rx="4" fill="url(#box-g)"/>
+          <!-- Box right side (3d) -->
+          <polygon points="185,115 210,95 210,185 185,205" fill="url(#box-side)" opacity="0.8"/>
+          <!-- Box bottom (3d) -->
+          <polygon points="35,205 185,205 210,185 60,185" fill="#5a00b5" opacity="0.7"/>
+          <!-- Ribbon vertical on box -->
+          <rect x="103" y="115" width="14" height="90" fill="url(#ribbon-g)" opacity="0.9"/>
+          <!-- Ribbon horizontal on box -->
+          <rect x="35" y="152" width="150" height="14" fill="url(#ribbon-g)" opacity="0.9"/>
+          <!-- Stars on box -->
+          <text x="68" y="148" font-size="18" opacity="0.7">⭐</text>
+          <text x="143" y="148" font-size="16" opacity="0.7">✨</text>
+          <text x="68" y="192" font-size="14" opacity="0.7">💫</text>
+          <text x="148" y="192" font-size="14" opacity="0.7">⭐</text>
+
+          <!-- LID GROUP -->
+          <g class="gift-lid" id="giftLid">
+            <!-- Lid body -->
+            <rect x="30" y="98" width="158" height="24" rx="4" fill="url(#lid-g)"/>
+            <!-- Lid right side (3d) -->
+            <polygon points="188,98 213,78 213,102 188,122" fill="#9f3fd4" opacity="0.8"/>
+            <!-- Lid top (3d) -->
+            <polygon points="30,98 188,98 213,78 55,78" fill="#dda0f7" opacity="0.9"/>
+            <!-- Ribbon on lid -->
+            <rect x="103" y="78" width="14" height="44" fill="url(#ribbon-g)" opacity="0.95"/>
+            <rect x="30" y="98" width="158" height="14" fill="url(#ribbon-g)" opacity="0.95"/>
+            <!-- Bow on top -->
+            <!-- Left bow loop -->
+            <path d="M95,78 C75,55 60,60 70,75 C78,87 95,78 95,78Z" fill="#ffd166"/>
+            <path d="M95,78 C70,68 60,50 75,50 C88,50 95,78 95,78Z" fill="#ffb700"/>
+            <!-- Right bow loop -->
+            <path d="M125,78 C145,55 160,60 150,75 C142,87 125,78 125,78Z" fill="#ffd166"/>
+            <path d="M125,78 C150,68 160,50 145,50 C132,50 125,78 125,78Z" fill="#ffb700"/>
+            <!-- Center knot -->
+            <ellipse cx="110" cy="78" rx="12" ry="9" fill="#ff9f1c"/>
+            <ellipse cx="110" cy="78" rx="7" ry="5" fill="#ffd166"/>
+          </g>
+        </g>
+      </svg>
+
+      <div class="gift-contents" id="giftContents">🎂🥰🎉</div>
+    </div>
+
+    <button class="open-btn" id="openBtn" onclick="openGift()">🎁 Open Gift!</button>
+
+    <p class="gift-message" id="giftMsg">
+      "You deserve all the joy, laughter & love in the world.<br>
+      Happy Birthday, superstar! 🌟<br>
+      May this year be your most magical yet! 🎂✨"
+    </p>
+  </div>
+
+  <!-- Star Burst container -->
+  <div class="star-burst" id="starBurst"></div>
+</div>
+
+<!-- NAV DOTS -->
+<div class="nav-dots" id="navDots">
+  <div class="dot active" onclick="goToPage(1)"></div>
+  <div class="dot" onclick="goToPage(2)"></div>
+  <div class="dot" onclick="goToPage(3)"></div>
+  <div class="dot" onclick="goToPage(4)"></div>
+</div>
+
+<script>
+  let currentPage = 1;
+
+  // Generate stars
+  const starsBg = document.getElementById('starsBg');
+  for(let i=0; i<120; i++){
+    const s = document.createElement('div');
+    s.className = 'star-dot';
+    const sz = Math.random()*2.5+0.5;
+    s.style.cssText = `width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*100}%;--dur:${2+Math.random()*4}s;animation-delay:${Math.random()*4}s;`;
+    starsBg.appendChild(s);
+  }
+
+  function goToPage(n) {
+    document.getElementById('page'+currentPage).classList.replace('active','hidden');
+    document.getElementById('page'+n).classList.replace('hidden','active');
+    
+    // Update dots
+    document.querySelectorAll('.dot').forEach((d,i) => {
+      d.classList.toggle('active', i===n-1);
+    });
+
+    // Scroll to top for page 2
+    if(n===2) {
+      setTimeout(()=>{ document.getElementById('page2').scrollTop=0; },50);
+    }
+
+    // Launch confetti on page 3
+    if(n===3) launchConfetti();
+
+    currentPage = n;
+  }
+
+  // Ripple on heart click
+  document.getElementById('heartBtn').addEventListener('click', function(e){
+    const r = document.createElement('div');
+    r.className = 'ripple';
+    const rect = this.getBoundingClientRect();
+    r.style.left = (rect.left+rect.width/2-5)+'px';
+    r.style.top = (rect.top+rect.height/2-5)+'px';
+    document.body.appendChild(r);
+    setTimeout(()=>r.remove(), 900);
+  });
+
+  // Confetti
+  function launchConfetti() {
+    const colors = ['#ff4d6d','#ffd166','#c77dff','#48cae4','#ff9f1c','#ffffff'];
+    for(let i=0;i<50;i++){
+      const c = document.createElement('div');
+      c.className = 'confetti-piece';
+      c.style.cssText = `
+        left:${Math.random()*100}vw;
+        background:${colors[Math.floor(Math.random()*colors.length)]};
+        --dur4:${2+Math.random()*3}s;
+        --dl4:${Math.random()*2}s;
+        width:${6+Math.random()*10}px;
+        height:${6+Math.random()*10}px;
+        border-radius:${Math.random()>0.5?'50%':'2px'};
+      `;
+      document.body.appendChild(c);
+      setTimeout(()=>c.remove(),(5000));
+    }
+  }
+
+  // Gift opening
+  let giftOpened = false;
+  function openGift() {
+    if(giftOpened) return;
+    giftOpened = true;
+
+    document.getElementById('giftWrap').classList.add('opened');
+    document.getElementById('openBtn').style.display = 'none';
+    document.getElementById('giftMsg').classList.add('show');
+
+    // Burst stars
+    const emojis = ['⭐','🌟','✨','💫','🎉','🎊','🥳','💖','🎈','💝','🌸','🦋'];
+    const burst = document.getElementById('starBurst');
+    for(let i=0;i<35;i++){
+      const s = document.createElement('div');
+      s.className = 'burst-star';
+      const angle = (Math.random()*360) * Math.PI/180;
+      const dist = 80+Math.random()*200;
+      s.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+      s.style.cssText = `
+        left:50%;top:50%;
+        --fs3:${1+Math.random()*1.5}rem;
+        --dl3:${Math.random()*0.6}s;
+        --tx:${Math.cos(angle)*dist}px;
+        --ty:${Math.sin(angle)*dist}px;
+        --rot:${Math.random()*360}deg;
+      `;
+      burst.appendChild(s);
+    }
+    setTimeout(()=>burst.innerHTML='',2000);
+  }
+</script>
+</body>
+</html>
